@@ -13,11 +13,11 @@
 html,body{min-height:100%}
 body{margin:0;background:radial-gradient(1200px 700px at 70% 10%,#14523f,transparent 70%),linear-gradient(#0c3b2e,#06241c);background-attachment:fixed;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100vh}
 h1,h2,h3{font-family:"Mountains of Christmas",Georgia,serif;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(38px,7vw,60px);color:var(--gold)}
+h1{font-size:clamp(40px,7vw,66px);color:var(--gold);text-shadow:0 0 28px #ffc94a55,0 4px 0 #7a520f}
 h2{font-size:clamp(32px,5vw,46px);color:var(--gold)}
 h3{font-size:28px}
 p{margin:0 0 1em}
-button,.btn{font:inherit;font-weight:900;border:0;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 var(--red2);transition:transform .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button,.btn{font:inherit;font-weight:900;border:0;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;background:linear-gradient(#e8424f,#c81f33);color:#fff;box-shadow:0 4px 0 var(--red2);transition:transform .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
 button:hover,.btn:hover{transform:translateY(-2px)}
 button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--red2)}
 button.ghost,.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px #ffffff55}
@@ -41,7 +41,31 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:10px 16px 40px;pos
 .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .treebox{position:relative;max-width:440px;width:100%;margin:auto}
 .treebox svg{width:100%;height:auto;display:block;filter:drop-shadow(0 20px 30px #0008)}
-.card{background:var(--card);color:var(--cink);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 18px 40px #0006;position:relative}
+.card{background:var(--card);color:var(--cink);border-radius:22px;padding:clamp(18px,4vw,32px);padding-top:clamp(26px,4.5vw,40px);box-shadow:0 18px 40px #0006,0 0 0 1px #ffffff22;position:relative}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-radius:22px 22px 0 0;background:repeating-linear-gradient(135deg,#d62839 0 12px,#fff 12px 24px)}
+.card.narrow:not(.invite)::after{content:"";position:absolute;left:50%;top:-20px;width:76px;height:44px;transform:translateX(-50%);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 76 44'%3E%3Cpath d='M38 22C26 4 4 2 6 18c1 10 18 10 32 4zM38 22C50 4 72 2 70 18c-1 10-18 10-32 4z' fill='%23d62839'/%3E%3Cpath d='M38 22l-12 20 7-2 5-14 5 14 7 2z' fill='%23a3162a'/%3E%3Ccircle cx='38' cy='22' r='7' fill='%23ffc94a'/%3E%3C/svg%3E") center/contain no-repeat;filter:drop-shadow(0 4px 4px #0005)}
+.merow{display:grid;grid-template-columns:34px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;background:#fff6e0;border:2px dashed var(--gold);border-radius:14px;padding:8px;margin-top:10px}
+.merow .n{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#5a3a00;font-weight:900;display:grid;place-items:center}
+.mewho b{display:block;overflow-wrap:anywhere}.mewho small{color:#8a6f60}
+@media(max-width:560px){.merow{grid-template-columns:34px minmax(0,1fr)}.merow .wish{grid-column:1/-1}}
+.mine{background:linear-gradient(135deg,#fff2c9,#ffe08a);border-radius:16px;padding:16px;margin:0 0 16px;text-align:center}
+.mine p{color:#5a3a00!important;margin-bottom:10px}
+.mine button{width:100%;font-size:18px;min-height:54px;animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 4px 0 #b8860b,0 0 26px 6px #ffc94acc}}
+.lights{position:relative;height:40px;z-index:3;pointer-events:none;margin-bottom:-14px}
+.lights svg{display:block;width:100%;height:40px;overflow:visible}
+.lights .bulb{animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.35}}
+.moon{position:absolute;top:118px;right:3%;width:clamp(54px,8vw,92px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 62% 38%,#e9d9a0 0 9%,transparent 10%),radial-gradient(circle at 35% 62%,#e9d9a0 0 13%,transparent 14%),radial-gradient(circle at 40% 35%,#fffbe8,#f6e7b0 70%);box-shadow:0 0 50px 14px #fff3c033;z-index:0;pointer-events:none}
+.forest{position:absolute;left:0;right:0;bottom:56px;height:80px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 80'%3E%3Cpath d='M20 80L20 70 2 70 20 44 8 44 20 26 14 26 24 6 34 26 28 26 40 44 28 44 46 70 28 70 28 80zM74 80l0-6-14 0 14-20-9 0 13-18 13 18-9 0 14 20-14 0 0 6zM124 80l0-8-16 0 16-24-10 0 15-22 15 22-10 0 16 24-16 0 0 8z' fill='%231b5e45'/%3E%3C/svg%3E") repeat-x 0 100%/160px 80px}
+.forest.back{bottom:70px;opacity:.55;filter:brightness(.7);background-size:120px 60px;background-position:40px 100%;height:60px}
+.step{position:relative;border:1px solid #ffffff1f}
+.step svg{width:58px;height:58px;display:block;margin-bottom:10px}
+nav{background:#00000030;border-radius:999px;padding:4px}
+.scene::before{content:"";position:absolute;inset:0;background:radial-gradient(2px 2px at 12% 14%,#fff,transparent),radial-gradient(2px 2px at 28% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 9%,#fff,transparent),radial-gradient(2px 2px at 68% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 84% 12%,#fff,transparent),radial-gradient(2px 2px at 90% 34%,#fff,transparent),radial-gradient(1.5px 1.5px at 6% 42%,#fff,transparent),radial-gradient(2px 2px at 58% 38%,#fffbe0,transparent),radial-gradient(circle at 86% 16%,#fffbe8 0 26px,#fff3c022 27px,transparent 60px);animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.6}}
+.scene::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:130px;border-radius:50% 50% 0 0;background:linear-gradient(#f2f8fb,#d7e6ee);box-shadow:0 -6px 30px #ffffff33}
+.scene .tree{z-index:1}.scene .pile{z-index:2}
 .card h2,.card h3{color:var(--red)}
 .card p{color:#5b4a40}
 .narrow{max-width:640px;margin:0 auto}
@@ -150,7 +174,7 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:10px 16px 40px;pos
 .hint{position:absolute;top:18px;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(17px,3vw,21px);z-index:3;padding:0 16px;text-shadow:0 2px 8px #000a}
 
 /* papai noel */
-.santa{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:120px;z-index:20;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
+.santa{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:140px;z-index:20;display:flex;align-items:flex-end;gap:6px;pointer-events:none}
 .santa button{pointer-events:auto;background:none;box-shadow:none;padding:0;min-height:0;border-radius:12px;transition:opacity .4s,transform .4s}
 .santa.away button{opacity:0;transform:translateY(30px) scale(.6)}
 .santa canvas{animation:santa 3s ease-in-out infinite;transform-origin:50% 100%}
@@ -167,7 +191,7 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:10px 16px 40px;pos
 .bubble.hide{transform:scale(0);opacity:0}
 
 /* rodapé com neve em pixel art */
-footer{position:relative;height:150px;margin-top:auto;z-index:1;overflow:hidden}
+footer{position:relative;height:190px;margin-top:auto;z-index:1;overflow:hidden}
 footer .ground{position:absolute;left:0;right:0;bottom:0;height:60px;background:#fff}
 footer .ground::before{content:"";position:absolute;left:0;right:0;top:-24px;height:24px;background:var(--tile) repeat-x 0 0/96px 24px;image-rendering:pixelated}
 .actor{position:absolute;bottom:52px}
@@ -183,11 +207,13 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:#fff;color:var(--cink);font-weight:900;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px #0006;z-index:40;transition:transform .35s}
 .toast.on{transform:translate(-50%,0)}
 @media(max-width:560px){nav{flex-wrap:nowrap;overflow-x:auto;width:100%}nav button{padding:8px 10px;font-size:14px;flex:none}header{padding-block:10px}}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0}.hero .row{justify-content:center}.hero p{margin-inline:auto}.treebox{max-width:280px}.santa{bottom:100px}.bubble{margin-bottom:46px;font-size:14px;max-width:170px}footer{height:126px}.actor{bottom:50px}}
+@media(max-width:760px){.moon{display:none}.hero{grid-template-columns:minmax(0,1fr);text-align:center;min-height:0}.hero .row{justify-content:center}.hero p{margin-inline:auto}.treebox{max-width:280px}.santa{bottom:110px}.bubble{margin-bottom:46px;font-size:14px;max-width:170px}footer{height:126px}.actor{bottom:50px}}
 </style>
 </head>
 <body>
 <canvas id="snow" class="fx"></canvas>
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="moon" aria-hidden="true"></div>
 <header>
   <button class="brand" data-go="home" aria-label="Início">
     <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="16" width="28" height="20" rx="3" fill="#d62839"/><rect x="4" y="11" width="32" height="7" rx="2" fill="#e8394b"/><rect x="17" y="11" width="6" height="25" fill="#ffc94a"/><path d="M20 11c-6-9-12-4-6 0M20 11c6-9 12-4 6 0" stroke="#ffc94a" stroke-width="3" fill="none"/></svg>
@@ -233,9 +259,9 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
       <label>Tema do amigo secreto</label>
       <div class="themes" id="themes"></div>
       <input id="themeCustom" placeholder="Escreva o tema (ex.: algo azul, artesanal...)" maxlength="40" hidden style="margin-bottom:12px">
-      <label class="check"><input type="checkbox" id="admIn" checked> Eu também vou participar do sorteio</label>
       <h3>Participantes</h3>
       <p style="margin:0">Nome de cada pessoa e, se souber, o que ela quer ganhar. Se ficar em branco, o Papai Noel dá uma ideia dentro do tema.</p>
+      <div class="merow"><span class="n">★</span><div class="mewho"><b id="meName">Você</b><small>organizador · já está no sorteio</small></div><input id="admWish" class="wish" placeholder="O que você quer ganhar (opcional)" maxlength="50" aria-label="O que você quer ganhar"></div>
       <div class="people" id="people"></div>
       <button class="ghost small" id="addP" style="color:var(--red);box-shadow:inset 0 0 0 2px var(--red)">+ Adicionar pessoa</button>
       <div class="err" id="cErr" role="alert"></div>
@@ -243,6 +269,10 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
     </div>
     <div class="card narrow" id="created" hidden>
       <h2>Festa pronta!</h2>
+      <div class="mine" id="mineBox">
+        <p><b>Você também está no sorteio!</b> Antes de mandar o link, descubra quem você tirou.</p>
+        <button class="gold" id="drawMine">Descobrir meu amigo secreto</button>
+      </div>
       <p>O sorteio de <b id="cCount"></b> pessoas já foi feito. Mande este link no grupo da família — quem abrir cai direto no convite, sem login.</p>
       <div class="linkbox" id="cLink"></div>
       <div class="row">
@@ -251,7 +281,6 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
         <button class="ghost small fbonly" data-go="panel" style="color:var(--red);box-shadow:inset 0 0 0 2px var(--red)">Acompanhar quem já entrou</button>
         <button class="ghost small" id="newParty" style="color:#7a5c4c;box-shadow:inset 0 0 0 2px #d9cfc4">Criar outra festa</button>
       </div>
-      <p style="margin-top:16px;font-size:14px">Dica: se for você participar também, abra o link e faça igual a todo mundo.</p>
     </div>
   </section>
 
@@ -270,10 +299,10 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
   <section class="view" id="v-how">
     <h2>Como funciona</h2>
     <div class="steps">
-      <div class="step"><b>1. Crie a festa</b><p>O organizador coloca o nome da festa, o valor e os nomes da família.</p></div>
-      <div class="step"><b>2. Sorteio na hora</b><p>O site sorteia todo mundo de uma vez. Ninguém tira a si mesmo.</p></div>
-      <div class="step"><b>3. Um link só</b><p>Mande o link no grupo. Quem abrir não precisa fazer login.</p></div>
-      <div class="step"><b>4. Descubra seu amigo</b><p>Aceite o convite, digite seu nome e escolha uma das três caixinhas misteriosas. Seu amigo secreto está escondido nelas.</p></div>
+      <div class="step"><svg viewBox='0 0 58 58' aria-hidden='true'><rect x='10' y='8' width='38' height='46' rx='6' fill='#fffdf8'/><rect x='20' y='4' width='18' height='9' rx='3' fill='#d62839'/><path d='M18 24h22M18 33h22M18 42h14' stroke='#c9b8aa' stroke-width='4' stroke-linecap='round'/><circle cx='44' cy='44' r='10' fill='#ffc94a'/><path d='M44 39v10M39 44h10' stroke='#5a3a00' stroke-width='3' stroke-linecap='round'/></svg><b>1. Crie a festa</b><p>O organizador coloca o nome da festa, o tema e os nomes da família. Ele mesmo já entra no sorteio.</p></div>
+      <div class="step"><svg viewBox='0 0 58 58' aria-hidden='true'><rect x='6' y='16' width='28' height='28' rx='6' fill='#fffdf8' transform='rotate(-12 20 30)'/><rect x='26' y='12' width='26' height='26' rx='6' fill='#d62839' transform='rotate(14 39 25)'/><g fill='#d62839'><circle cx='14' cy='24' r='3'/><circle cx='22' cy='31' r='3'/><circle cx='26' cy='39' r='3'/></g><g fill='#fff'><circle cx='35' cy='20' r='3'/><circle cx='44' cy='29' r='3'/></g></svg><b>2. Sorteio na hora</b><p>O site sorteia todo mundo de uma vez. Ninguém tira a si mesmo.</p></div>
+      <div class="step"><svg viewBox='0 0 58 58' aria-hidden='true'><rect x='14' y='4' width='30' height='50' rx='7' fill='#1d7a4a'/><rect x='18' y='10' width='22' height='34' rx='3' fill='#fffdf8'/><path d='M22 20h14M22 26h10' stroke='#c9b8aa' stroke-width='3' stroke-linecap='round'/><rect x='22' y='32' width='14' height='7' rx='3.5' fill='#d62839'/><circle cx='29' cy='49' r='2.5' fill='#fffdf8'/></svg><b>3. Um link só</b><p>Mande o link no grupo. Quem abrir não precisa fazer login.</p></div>
+      <div class="step"><svg viewBox='0 0 58 58' aria-hidden='true'><rect x='9' y='24' width='40' height='28' rx='5' fill='#d62839'/><rect x='6' y='17' width='46' height='10' rx='4' fill='#e8424f'/><rect x='26' y='17' width='6' height='35' fill='#ffc94a'/><path d='M29 17C21 5 11 9 17 15M29 17c8-12 18-8 12-2' stroke='#ffc94a' stroke-width='4' fill='none' stroke-linecap='round'/><text x='29' y='45' text-anchor='middle' font-size='16' font-weight='900' fill='#fff' font-family='sans-serif'>?</text></svg><b>4. Descubra seu amigo</b><p>Aceite o convite, digite seu nome e escolha uma das três caixinhas misteriosas. Seu amigo secreto está escondido nelas.</p></div>
     </div>
     <div class="row" style="margin-top:24px"><button data-go="create">Começar agora</button></div>
   </section>
@@ -353,6 +382,8 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 </div>
 
 <footer aria-hidden="true">
+  <div class="forest back"></div>
+  <div class="forest"></div>
   <div class="ground"></div>
   <div class="actor" id="aSnow"></div>
   <div class="actor" id="aKidA"></div>
@@ -511,22 +542,32 @@ $('#people').addEventListener('input',e=>{const t=e.target;if(t.dataset.k){rows[
 $('#people').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b){rows.splice(+b.dataset.del,1);if(!rows.length)rows.push({name:'',wish:''});renderPeople();saveDraft()}});
 $('#addP').addEventListener('click',()=>{rows.push({name:'',wish:''});renderPeople();const ins=$('#people').querySelectorAll('input[data-k=name]');ins[ins.length-1].focus();saveDraft()});
 ['admName','partyName','budget','date'].forEach(id=>$('#'+id).addEventListener('input',saveDraft));
-$('#admIn').addEventListener('change',saveDraft);
-function saveDraft(){store.set('as_draft',{a:$('#admName').value,f:$('#partyName').value,b:$('#budget').value,t:$('#date').value,in:$('#admIn').checked,m:theme,mc:$('#themeCustom').value,rows})}
+const updMe=()=>{$('#meName').textContent=$('#admName').value.trim()||'Você'};
+$('#admName').addEventListener('input',updMe);$('#admWish').addEventListener('input',saveDraft);
+function saveDraft(){store.set('as_draft',{a:$('#admName').value,f:$('#partyName').value,b:$('#budget').value,t:$('#date').value,aw:$('#admWish').value,m:theme,mc:$('#themeCustom').value,rows})}
 function resetCreate(fresh){
   if($('#created').hidden===false&&!fresh)return;
   const d=fresh?null:store.get('as_draft');
-  $('#admName').value=d?.a||'';$('#partyName').value=d?.f||'';$('#budget').value=d?.b||'';$('#date').value=d?.t||'';$('#admIn').checked=d?.in??true;theme=d?.m||'Aleatório';$('#themeCustom').value=d?.mc||'';renderThemes();
+  $('#admName').value=d?.a||'';$('#partyName').value=d?.f||'';$('#budget').value=d?.b||'';$('#date').value=d?.t||'';$('#admWish').value=d?.aw||'';updMe();theme=d?.m||'Aleatório';$('#themeCustom').value=d?.mc||'';renderThemes();
   rows=d?.rows?.length?d.rows:[{name:'',wish:''},{name:'',wish:''},{name:'',wish:''},{name:'',wish:''}];
   renderPeople();$('#cErr').textContent='';$('#createForm').hidden=false;$('#created').hidden=true;
 }
 $('#newParty').addEventListener('click',()=>{store.set('as_draft',null);$('#created').hidden=true;resetCreate(true)});
+let lastParty=null;
+$('#drawMine').addEventListener('click',async()=>{
+  const L=lastParty;if(!L)return;
+  party=L.id?{id:L.id,...L.obj}:L.obj;partyCode=L.code;me=0;
+  if(FB&&L.id){try{if(!await claim(party.n[0],'aceitou'))return toast('Esse nome já foi usado em outro aparelho')}catch(e){return toast('Sem conexão. Tente de novo.')}}
+  $('#mineBox').hidden=true;startTree(false);
+});
 $('#doDraw').addEventListener('click',async()=>{
   const a=$('#admName').value.trim(), f=$('#partyName').value.trim()||'Amigo secreto de Natal';
   const err=m=>{$('#cErr').textContent=m;say('Opa! '+m)};
   if(!a)return err('Coloque seu nome de organizador.');
   let list=rows.map(r=>({name:r.name.trim().replace(/\s+/g,' '),wish:r.wish.trim()})).filter(r=>r.name);
-  if($('#admIn').checked&&!list.some(r=>norm(r.name)===norm(a)))list.unshift({name:a,wish:''});
+  const dup=list.find(r=>norm(r.name)===norm(a));
+  list=list.filter(r=>norm(r.name)!==norm(a));
+  list.unshift({name:a,wish:$('#admWish').value.trim()||dup?.wish||''});
   if(list.length<3)return err('Precisa de pelo menos 3 pessoas.');
   const seen=new Set();for(const r of list){const k=norm(r.name);if(seen.has(k))return err(`O nome "${r.name}" está repetido. Use sobrenome ou apelido.`);seen.add(k)}
   if(!THEMES[theme]&&(theme==='Outro'||!theme))return err('Escreva o tema da festa ou escolha um da lista.');
@@ -541,6 +582,7 @@ $('#doDraw').addEventListener('click',async()=>{
     finally{btn.disabled=false;btn.textContent='Sortear e gerar o link'}
   } else code=encode(obj);
   const link=linkFor(code);
+  lastParty={obj,code,id:code.startsWith('p-')?code.slice(2):null};$('#mineBox').hidden=false;
   $('#cCount').textContent=list.length;$('#cLink').textContent=link;
   const msg=`🎄 ${a} te chamou para o amigo secreto "${f}"! Abre o link, aceita e descobre quem você tirou: ${link}`;
   $('#wpp').href='https://wa.me/?text='+encodeURIComponent(msg);
@@ -782,12 +824,26 @@ function tick(){
   if(parts.length)requestAnimationFrame(tick);else{running=false;bx.clearRect(0,0,bc.width,bc.height)}
 }
 
+/* ---------- luzinhas de Natal ---------- */
+function drawLights(){
+  const el=$('#lights'),w=el.clientWidth||innerWidth,seg=110,C=['#ff4d5e','#ffd34d','#4dd2ff','#6cff8a','#ff9a3c'];
+  let path='',bulbs='',k=0;
+  for(let x=0;x<w+seg;x+=seg){
+    path+=`M${x} 4Q${x+seg/2} 30 ${x+seg} 4`;
+    for(const t of [.2,.5,.8]){const bx=(1-t)**2*x+2*(1-t)*t*(x+seg/2)+t*t*(x+seg),by=(1-t)**2*4+2*(1-t)*t*30+t*t*4;
+      const c=C[k%C.length];bulbs+=`<g class="bulb" style="animation-delay:${(k%4)*.4}s"><rect x="${bx-3}" y="${by}" width="6" height="5" fill="#2a3a30"/><ellipse cx="${bx}" cy="${by+12}" rx="6" ry="9" fill="${c}" style="filter:drop-shadow(0 0 6px ${c})"/></g>`;k++}
+  }
+  el.innerHTML=`<svg viewBox="0 0 ${w} 40" preserveAspectRatio="none"><path d="${path}" stroke="#1b2a22" stroke-width="2" fill="none"/>${bulbs}</svg>`;
+}
+const lightsRO=new ResizeObserver(drawLights);lightsRO.observe(document.body);
+
 /* ---------- neve ---------- */
-const sc2=$('#snow'),sx=sc2.getContext('2d');let flakes=[];
-function initSnow(){size(sc2);const n=reduce?30:Math.min(140,Math.round(innerWidth/9));flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,v:.4+Math.random()*1.2,w:Math.random()*6}))}
+const sc2=$('#snow'),sx=sc2.getContext('2d');let flakes=[],stars=[];
+function initSnow(){size(sc2);stars=Array.from({length:45},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.55,r:Math.random()<.2?2.5:1.5,p:Math.random()*6}));const n=reduce?30:Math.min(140,Math.round(innerWidth/9));flakes=Array.from({length:n},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:1+Math.random()*3,v:.4+Math.random()*1.2,w:Math.random()*6}))}
 const snowRO=new ResizeObserver(initSnow);snowRO.observe(document.documentElement);
 function snow(t){
   sx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);sx.clearRect(0,0,innerWidth,innerHeight);sx.fillStyle='#ffffffcc';
+  for(const st of stars){sx.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+st.p));sx.fillRect(st.x,st.y,st.r,st.r)}sx.globalAlpha=1;
   for(const f of flakes){f.y+=reduce?0:f.v;f.x+=reduce?0:Math.sin(t/1000+f.w)*.4;if(f.y>innerHeight){f.y=-5;f.x=Math.random()*innerWidth}sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fill()}
   requestAnimationFrame(snow);
 }
