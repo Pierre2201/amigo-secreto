@@ -12,3 +12,5 @@ Site para sortear amigo secreto, de um arquivo só (`index.html`), sem servidor 
 4. Quem abre o link aceita o convite, digita o nome, escolhe uma das três caixinhas da árvore e descobre o seu amigo secreto.
 
 Se mudar a lista de nomes, é preciso gerar um link novo.
+
+Feito com carinho para o Natal de 2026.
