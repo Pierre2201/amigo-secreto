@@ -79,6 +79,26 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:10px 16px 40px;pos
 .slot.stop{animation:bump .6s cubic-bezier(.2,1.8,.4,1)}
 @keyframes bump{30%{transform:scale(1.18) rotate(-3deg)}}
 .suspense.shake{animation:shake .5s linear}
+/* painéis (festas e adm) */
+.fbonly{display:none!important}body.fb button.fbonly:not([hidden]){display:inline-flex!important}body.fb form.fbonly:not([hidden]),body.fb div.fbonly:not([hidden]){display:block!important}
+.plist{display:grid;gap:18px;margin-top:14px}
+.pcard h3{margin:0 0 4px}
+.pmeta{color:#7a6559;font-size:14px;margin:0 0 10px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto;gap:8px 10px;align-items:center;padding:10px 0;border-top:1px solid #eee3d8}
+.prow b{overflow-wrap:anywhere}
+.prow .wsh{color:#5b4a40;font-size:14px;overflow-wrap:anywhere}
+.prow .acts{display:flex;gap:6px;justify-content:flex-end}
+.acts button,.pbar button{min-height:40px;padding:6px 12px;font-size:13px;background:#f1e7dc;color:#5b4a40;box-shadow:none}
+.acts button.warn,.pbar button.warn{background:#fbe9e7;color:var(--red2)}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.pbar input{flex:1 1 160px;min-height:42px;padding:8px 12px}
+.st{font-size:13px;font-weight:900;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st.descobriu{background:#e3f5ea;color:#1d7a4a}.st.aceitou{background:#fff4d6;color:#8a6100}.st.recusou{background:#fbe9e7;color:var(--red2)}.st.nada{background:#eee;color:#666}
+.pairs{background:#f6efe6;border-radius:12px;padding:10px 14px;margin-top:10px;font-size:14px;color:#4a3a30}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.wishcard{max-width:520px;margin:18px auto 0}
+.wishcard .row input{flex:1 1 200px}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) auto}.prow .wsh{grid-column:1/-1}.prow .acts{grid-column:1/-1;justify-content:flex-start}}
 /* cena da árvore */
 .scene{position:relative;height:min(620px,78vh);min-height:470px;border-radius:28px;overflow:hidden;background:radial-gradient(500px 360px at 50% 30%,#1d6a50,transparent 70%),#0a3226}
 .scene .tree{position:absolute;left:50%;bottom:70px;transform:translateX(-50%);height:82%;opacity:.95;transition:opacity .8s,filter .8s}
@@ -178,6 +198,8 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
     <button data-go="create">Criar festa</button>
     <button data-go="join">Tenho convite</button>
     <button data-go="how">Como funciona</button>
+    <button data-go="panel" class="fbonly">Minhas festas</button>
+    <button data-go="admin" class="fbonly">Adm</button>
   </nav>
 </header>
 
@@ -226,6 +248,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
       <div class="row">
         <button id="copyLink">Copiar link</button>
         <a class="btn ghost" id="wpp" target="_blank" rel="noopener" style="color:#1d7a4a;box-shadow:inset 0 0 0 2px #1d7a4a">Mandar no WhatsApp</a>
+        <button class="ghost small fbonly" data-go="panel" style="color:var(--red);box-shadow:inset 0 0 0 2px var(--red)">Acompanhar quem já entrou</button>
         <button class="ghost small" id="newParty" style="color:#7a5c4c;box-shadow:inset 0 0 0 2px #d9cfc4">Criar outra festa</button>
       </div>
       <p style="margin-top:16px;font-size:14px">Dica: se for você participar também, abra o link e faça igual a todo mundo.</p>
@@ -277,6 +300,7 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
       <div id="invNo" hidden>
         <h2>Que pena!</h2>
         <p>Tudo bem, o Papai Noel entende. Se mudar de ideia, é só voltar.</p>
+        <form id="refForm" class="fbonly" style="margin-bottom:14px"><p style="margin:0 0 8px">Quer avisar o organizador? Diga seu nome:</p><input id="refName" placeholder="Seu nome"><div class="err" id="rErr" role="alert"></div><button class="small" style="width:100%">Avisar que não vou participar</button></form>
         <button id="undoRefuse">Mudei de ideia</button>
       </div>
     </div>
@@ -289,6 +313,36 @@ canvas.fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
       <div class="tree" id="sceneTree"></div>
       <div class="pile" id="pile"></div>
       <div class="flash" id="flash"></div>
+    </div>
+    <div class="card wishcard fbonly" id="myWish" hidden>
+      <h3>E você, o que quer ganhar?</h3>
+      <p>Quem te tirou vê o seu pedido na hora. Pode mudar quantas vezes quiser até o dia da troca.</p>
+      <form id="wishForm" class="row"><input id="wishIn" maxlength="80" placeholder="Ex.: Havaianas azul, número 40"><button>Salvar pedido</button></form>
+    </div>
+  </section>
+
+  <!-- MINHAS FESTAS -->
+  <section class="view" id="v-panel">
+    <h2>Minhas festas</h2>
+    <p style="color:var(--muted)">Veja quem já aceitou, quem recusou e quem já descobriu o amigo. Só funciona neste aparelho, onde você criou a festa.</p>
+    <div class="plist" id="myParties"></div>
+  </section>
+
+  <!-- ADM -->
+  <section class="view" id="v-admin">
+    <div class="card narrow" id="admLogin">
+      <h2>Área do adm</h2>
+      <p>Entre para ver e cuidar de todas as festas do site.</p>
+      <form id="admForm">
+        <label for="admUser">Login</label><input id="admUser" autocomplete="username" style="margin-bottom:12px">
+        <label for="admPass">Senha</label><input id="admPass" type="password" autocomplete="current-password" inputmode="numeric">
+        <div class="err" id="aErr" role="alert"></div>
+        <button style="width:100%">Entrar</button>
+      </form>
+    </div>
+    <div id="admArea" hidden>
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Todas as festas</h2><button class="ghost small" id="admOut">Sair</button></div>
+      <div class="plist" id="allParties"></div>
     </div>
   </section>
 </main>
@@ -334,6 +388,35 @@ const THEMES = {
 };
 let theme='Aleatório';
 const COLORS = [["#d62839","#ffc94a"],["#1d7a4a","#fff"],["#2f6fb5","#ffc94a"],["#ffc94a","#d62839"],["#8e3fb0","#fff"],["#f2f2f2","#d62839"],["#e86a2a","#1d7a4a"]];
+
+/* ---------- banco de dados (Firebase) ----------
+   Cole aqui a configuração do Firebase. Sem ela, o site funciona no modo antigo (sorteio dentro do link). */
+const FIREBASE_CONFIG = null;
+const FBV = '13.5.1';
+const ADM_EMAIL = 'adm7@amigo-secreto.app';
+let FB = null;
+const fbReady = FIREBASE_CONFIG ? Promise.race([initFB(), new Promise(r=>setTimeout(()=>r(null),12000))]).catch(e=>{console.warn('Firebase',e);return null}) : Promise.resolve(null);
+async function initFB(){
+  const base='https://www.gstatic.com/firebasejs/'+FBV+'/firebase-';
+  const [A,U,F]=await Promise.all(['app','auth','firestore'].map(n=>import(base+n+'.js')));
+  const app=A.initializeApp(FIREBASE_CONFIG),auth=U.getAuth(app),db=F.getFirestore(app);
+  if(window.__FB_EMU){U.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080)} // só para testes
+  await new Promise(r=>{const off=U.onAuthStateChanged(auth,()=>{off();r()})});
+  if(!auth.currentUser)await U.signInAnonymously(auth);
+  FB={U,F,auth,db};document.body.classList.add('fb');return FB;
+}
+const uid=()=>FB.auth.currentUser?.uid;
+const isAdm=()=>FB?.auth.currentUser?.email===ADM_EMAIL;
+const pkey=n=>norm(n).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'x';
+const pdoc=(pid,name)=>FB.F.doc(FB.db,'parties',pid,'people',pkey(name));
+// marca a pessoa (este aparelho fica dono do nome); devolve false se o nome já é de outro aparelho
+async function claim(name,status){
+  const F=FB.F,ref=pdoc(party.id,name),s=await F.getDoc(ref);
+  if(s.exists()&&s.data().uid!==uid())return false;
+  if(!s.exists())await F.setDoc(ref,{uid:uid(),name,status,wish:'',at:F.serverTimestamp()});
+  else if(s.data().status!=='descobriu'||status==='descobriu')await F.updateDoc(ref,{status,at:F.serverTimestamp()});
+  store.set('as_me_'+party.id,name);return true;
+}
 
 /* ---------- código do convite (sorteio dentro do link, embaralhado) ---------- */
 const AL = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
@@ -384,7 +467,7 @@ function pileHTML(n){
 }
 
 /* ---------- navegação ---------- */
-const views=['home','create','join','how','invite','tree'];
+const views=['home','create','join','how','invite','tree','panel','admin'];
 let party=null, me=-1, partyCode='';
 function show(v){
   views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
@@ -392,6 +475,8 @@ function show(v){
   window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
   const lines={create:"Capricha na lista de nomes, hein!",join:"Cola o link aí que eu abro pra você!",how:"É facinho, até as renas sabem usar!",invite:"Ô! Alguém te chamou! Aceita, vai!"};
   if(lines[v])say(lines[v]);
+  if(v==='panel')loadPanel(false);
+  if(v==='admin')loadPanel(true);
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){if(b.dataset.go==='create')resetCreate(false);show(b.dataset.go)}});
 
@@ -429,7 +514,7 @@ function resetCreate(fresh){
   renderPeople();$('#cErr').textContent='';$('#createForm').hidden=false;$('#created').hidden=true;
 }
 $('#newParty').addEventListener('click',()=>{store.set('as_draft',null);$('#created').hidden=true;resetCreate(true)});
-$('#doDraw').addEventListener('click',()=>{
+$('#doDraw').addEventListener('click',async()=>{
   const a=$('#admName').value.trim(), f=$('#partyName').value.trim()||'Amigo secreto de Natal';
   const err=m=>{$('#cErr').textContent=m;say('Opa! '+m)};
   if(!a)return err('Coloque seu nome de organizador.');
@@ -441,7 +526,14 @@ $('#doDraw').addEventListener('click',()=>{
   const pool=[...(THEMES[theme]||[])].sort(()=>Math.random()-.5);
   const idea=i=>pool.length?pool[i%pool.length]:'Algo no tema "'+theme+'"';
   const obj={a,f,m:theme,b:$('#budget').value.trim(),t:$('#date').value.trim(),n:list.map(r=>r.name),w:list.map((r,i)=>r.wish||idea(i)),q:list.map(r=>r.wish?1:0),d:derange(list.length)};
-  const code=encode(obj), link=linkFor(code);
+  let code;
+  if(await fbReady){
+    const btn=$('#doDraw');btn.disabled=true;btn.textContent='Salvando a festa...';
+    try{const ref=await FB.F.addDoc(FB.F.collection(FB.db,'parties'),{...obj,owner:uid(),createdAt:FB.F.serverTimestamp()});code='p-'+ref.id}
+    catch(e){console.warn(e);return err('Não consegui salvar a festa. Confira a internet e tente de novo.')}
+    finally{btn.disabled=false;btn.textContent='Sortear e gerar o link'}
+  } else code=encode(obj);
+  const link=linkFor(code);
   $('#cCount').textContent=list.length;$('#cLink').textContent=link;
   const msg=`🎄 ${a} te chamou para o amigo secreto "${f}"! Abre o link, aceita e descobre quem você tirou: ${link}`;
   $('#wpp').href='https://wa.me/?text='+encodeURIComponent(msg);
@@ -458,27 +550,45 @@ function copy(t){
 function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');setTimeout(()=>el.classList.remove('on'),2200)}
 
 /* ---------- convite ---------- */
-$('#joinGo').addEventListener('click',()=>{const p=decode($('#joinCode').value);if(!p){$('#jErr').textContent='Não reconheci esse link. Confira se copiou ele inteiro.';return}let c=$('#joinCode').value.trim();c=c.slice(c.lastIndexOf('#')+1);openInvite(p,c)});
+$('#joinGo').addEventListener('click',()=>{const v=$('#joinCode').value.trim(),hh=v.slice(v.lastIndexOf('#')+1);if(hh.startsWith('p-')){location.hash=hh;return}const p=decode($('#joinCode').value);if(!p){$('#jErr').textContent='Não reconheci esse link. Confira se copiou ele inteiro.';return}let c=$('#joinCode').value.trim();c=c.slice(c.lastIndexOf('#')+1);openInvite(p,c)});
 function openInvite(p,code){
   party=p;partyCode=code;
   $('#invAdm').textContent=p.a;$('#invParty').textContent=p.f;
   $('#invMeta').innerHTML=[p.m&&'Tema: '+p.m,p.n.length+' participantes',p.b&&'Valor: '+p.b,p.t&&'Troca: '+p.t].filter(Boolean).map(x=>`<span class="chip">${esc(x)}</span>`).join('');
   $('#invAsk').hidden=false;$('#invName').hidden=true;$('#invNo').hidden=true;
   show('invite');
+  $('#refForm').hidden=false;
+  if(FB&&p.id){
+    const mine=store.get('as_me_'+p.id),i=mine?p.n.indexOf(mine):-1;
+    if(i>=0)FB.F.getDoc(pdoc(p.id,mine)).then(s=>{if(s.exists()&&s.data().uid===uid()&&s.data().status==='descobriu'&&party===p){me=i;startTree(true)}}).catch(()=>{});
+    return;
+  }
   const prev=store.get('as_seen_'+code);
   if(prev!=null&&p.n[prev]){me=prev;startTree(true)}
 }
 $('#accept').addEventListener('click',e=>{$('#invAsk').hidden=true;$('#invName').hidden=false;$('#myName').focus();const r=e.target.getBoundingClientRect();boom(r.left+r.width/2,r.top,60);say('Eba! Agora me fala seu nome.')});
 $('#refuse').addEventListener('click',()=>{$('#invAsk').hidden=true;$('#invNo').hidden=false;say('Ah não... as renas ficaram tristes.')});
 $('#undoRefuse').addEventListener('click',()=>{$('#invNo').hidden=true;$('#invAsk').hidden=false;say('Ho ho ho! Sabia!')});
-$('#nameForm').addEventListener('submit',e=>{
+function findName(raw){
+  const q=norm(raw);if(!q)return 'Digite seu nome.';
+  const names=party.n.map(norm);let i=names.indexOf(q);
+  if(i<0){const hits=names.map((n,k)=>n.split(' ')[0]===q.split(' ')[0]?k:-1).filter(k=>k>=0);if(hits.length===1)i=hits[0];else if(hits.length>1)return 'Tem mais de uma pessoa com esse nome. Digite o nome completo.'}
+  return i<0?`Não achei "${raw.trim()}" na lista. Confira com ${party.a}.`:i;
+}
+const TAKEN=()=>`Esse nome já foi confirmado em outro celular. Se foi você, peça para ${party.a} liberar no painel.`;
+$('#nameForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const q=norm($('#myName').value);if(!q){$('#nErr').textContent='Digite seu nome.';return}
-  const names=party.n.map(norm);
-  let i=names.indexOf(q);
-  if(i<0){const hits=names.map((n,k)=>n.split(' ')[0]===q.split(' ')[0]?k:-1).filter(k=>k>=0);if(hits.length===1)i=hits[0];else if(hits.length>1){$('#nErr').textContent='Tem mais de uma pessoa com esse nome. Digite o nome completo.';return}}
-  if(i<0){$('#nErr').textContent=`Não achei "${$('#myName').value.trim()}" na lista. Confira com ${party.a}.`;say('Hmm... não te achei na minha lista!');return}
+  const i=findName($('#myName').value);
+  if(typeof i==='string'){$('#nErr').textContent=i;say('Hmm... não te achei na minha lista!');return}
+  if(FB&&party.id){try{if(!await claim(party.n[i],'aceitou')){$('#nErr').textContent=TAKEN();return}}catch(err){console.warn(err);$('#nErr').textContent='Sem conexão. Tente de novo.';return}}
   $('#nErr').textContent='';me=i;startTree(false);
+});
+$('#refForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const i=findName($('#refName').value);
+  if(typeof i==='string'){$('#rErr').textContent=i;return}
+  try{if(!await claim(party.n[i],'recusou')){$('#rErr').textContent=TAKEN();return}}catch(err){$('#rErr').textContent='Sem conexão. Tente de novo.';return}
+  $('#rErr').textContent='';$('#refForm').hidden=true;toast(party.a+' foi avisado!');say('Avisei! Mas se mudar de ideia, volta aqui.');
 });
 
 /* ---------- árvore e presentes ---------- */
@@ -546,8 +656,10 @@ function suspense(x,y){
     },900);
   },1300);
 }
+let unsubWish=null;
 function reveal(x,already){
   const t=party.d[me];store.set('as_seen_'+partyCode,me);
+  if(FB&&party.id)setTimeout(()=>liveWish(t,already),0);
   const el=document.createElement('div');el.className='reveal';
   el.innerHTML=`<div class="card"><small>${already?'Você já descobriu.':'Ho ho ho!'} Seu amigo secreto é</small><div class="name"></div><div class="sug"></div><p style="margin:14px 0 0;font-size:14px" class="info"></p></div>`;
   el.querySelector('.name').textContent=party.n[t];
@@ -557,6 +669,94 @@ function reveal(x,already){
   say(already?'De novo aqui? Ainda é segredo, hein!':'Shhh! Esse segredo é só nosso!');
   if(!already){let n=0;const iv=setInterval(()=>{boom(Math.random()*innerWidth,Math.random()*innerHeight*.5,70);if(++n>5)clearInterval(iv)},300)}
 }
+function liveWish(t,already){
+  const F=FB.F;
+  if(!already)claim(party.n[me],'descobriu').catch(()=>{});
+  if(unsubWish)unsubWish();
+  unsubWish=F.onSnapshot(pdoc(party.id,party.n[t]),s=>{
+    const w=s.exists()&&s.data().wish,el=document.querySelector('.reveal .sug');
+    if(el&&w)el.textContent='O que pediu: '+w;
+  },()=>{});
+  $('#myWish').hidden=false;
+  F.getDoc(pdoc(party.id,party.n[me])).then(s=>{if(s.exists()&&!$('#wishIn').value)$('#wishIn').value=s.data().wish||''}).catch(()=>{});
+}
+$('#wishForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  try{await FB.F.updateDoc(pdoc(party.id,party.n[me]),{wish:$('#wishIn').value.trim().slice(0,80)});toast('Pedido salvo!');say('Anotei na minha lista!')}
+  catch(err){console.warn(err);toast('Não consegui salvar. Tente de novo.')}
+});
+
+/* ---------- painéis: minhas festas e adm ---------- */
+let panelData=[],showPairs={};
+async function loadPanel(admin){
+  const box=admin?$('#allParties'):$('#myParties');
+  if(!await fbReady){box.innerHTML='<p class="empty">O banco de dados ainda não está ligado.</p>';return}
+  if(admin){$('#admLogin').hidden=isAdm();$('#admArea').hidden=!isAdm();if(!isAdm())return}
+  box.innerHTML='<p class="empty">Carregando...</p>';
+  const F=FB.F;
+  try{
+    const q=admin?F.collection(FB.db,'parties'):F.query(F.collection(FB.db,'parties'),F.where('owner','==',uid()));
+    const snap=await F.getDocs(q);
+    panelData=await Promise.all(snap.docs.map(async d=>{const ps=await F.getDocs(F.collection(FB.db,'parties',d.id,'people'));const people={};ps.docs.forEach(x=>people[x.id]=x.data());return {id:d.id,...d.data(),people}}));
+    panelData.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+    renderPanel(box,admin);
+  }catch(e){console.warn(e);box.innerHTML='<p class="empty">Não consegui carregar as festas. Tente de novo.</p>'}
+}
+const ST={descobriu:'Já descobriu',aceitou:'Aceitou',recusou:'Recusou'};
+function renderPanel(box,admin){
+  if(!panelData.length){box.innerHTML=`<p class="empty">${admin?'Nenhuma festa criada ainda.':'Você ainda não criou nenhuma festa neste aparelho.'}</p>`;return}
+  box.innerHTML=panelData.map(p=>{
+    const rows=p.n.map((n,i)=>{const d=p.people[pkey(n)],st=d?.status||'nada';
+      return `<div class="prow"><b>${esc(n)}</b><span class="st ${st}">${ST[st]||'Ainda não abriu'}</span><span class="wsh">${d?.wish?'Pediu: '+esc(d.wish):(p.q?.[i]?'Pediu: '+esc(p.w[i]):'')}</span><span class="acts">${d?`<button data-act="free" data-pid="${p.id}" data-n="${i}" title="Deixa a pessoa entrar de outro celular">Liberar</button>`:''}<button class="warn" data-act="rm" data-pid="${p.id}" data-n="${i}" aria-label="Tirar ${esc(n)} da festa">Tirar</button></span></div>`}).join('');
+    const refused=p.n.filter(n=>p.people[pkey(n)]?.status==='recusou').length;
+    return `<div class="card pcard"><h3>${esc(p.f)}</h3><p class="pmeta">${esc(['Organizador: '+p.a,p.m&&'Tema: '+p.m,p.b&&'Valor: '+p.b,p.t&&'Troca: '+p.t].filter(Boolean).join(' · '))}</p>
+      ${rows}
+      <div class="pbar"><input placeholder="Nome de alguém novo" data-add="${p.id}" maxlength="30"><button data-act="add" data-pid="${p.id}">Adicionar e refazer sorteio</button></div>
+      <div class="pbar"><button data-act="copy" data-pid="${p.id}">Copiar link do convite</button>${refused?`<button data-act="redraw" data-pid="${p.id}">Refazer sorteio sem quem recusou (${refused})</button>`:''}${admin?`<button data-act="pairs" data-pid="${p.id}">${showPairs[p.id]?'Esconder sorteio':'Ver quem tirou quem'}</button><button class="warn" data-act="del" data-pid="${p.id}">Excluir festa</button>`:''}</div>
+      ${admin&&showPairs[p.id]?`<div class="pairs">${p.n.map((n,i)=>esc(n)+' tirou <b>'+esc(p.n[p.d[i]])+'</b>').join('<br>')}</div>`:''}</div>`;
+  }).join('');
+}
+async function redraw(p,names){
+  const F=FB.F;
+  if(names.length<3){toast('Precisa de pelo menos 3 pessoas.');return false}
+  const pool=[...(THEMES[p.m]||[])].sort(()=>Math.random()-.5);
+  const w=[],q=[];names.forEach((n,i)=>{const k=p.n.indexOf(n);if(k>=0){w.push(p.w[k]);q.push(p.q?.[k]||0)}else{w.push(pool.length?pool[i%pool.length]:'Algo no tema "'+p.m+'"');q.push(0)}});
+  await F.updateDoc(F.doc(FB.db,'parties',p.id),{n:names,w,q,d:derange(names.length)});
+  await Promise.all(Object.entries(p.people).map(([k,d])=>{const ref=F.doc(FB.db,'parties',p.id,'people',k);
+    if(!names.some(n=>pkey(n)===k))return F.deleteDoc(ref);
+    if(d.status==='descobriu')return F.updateDoc(ref,{status:'aceitou'});}));
+  toast('Sorteio refeito! Todo mundo descobre de novo.');return true;
+}
+let armed=null;
+async function panelClick(e){
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const admin=!!b.closest('#allParties'),p=panelData.find(x=>x.id===b.dataset.pid);if(!p)return;
+  const act=b.dataset.act,n=+b.dataset.n,F=FB.F;
+  if(act==='copy')return copy(linkFor('p-'+p.id));
+  if(act==='pairs'){showPairs[p.id]=!showPairs[p.id];return renderPanel(admin?$('#allParties'):$('#myParties'),admin)}
+  const needs={rm:'Tirar '+p.n[n]+' e refazer o sorteio?',redraw:'Refazer o sorteio?',del:'Excluir a festa inteira?',add:'Adicionar e refazer o sorteio?'};
+  if(needs[act]&&armed!==b){armed=b;b.dataset.label=b.textContent;b.textContent='Certeza? Toque de novo';setTimeout(()=>{if(armed===b){armed=null;b.textContent=b.dataset.label}},4000);return}
+  armed=null;b.disabled=true;
+  try{
+    if(act==='free'){await F.deleteDoc(F.doc(FB.db,'parties',p.id,'people',pkey(p.n[n])));toast(p.n[n]+' liberado!')}
+    if(act==='rm')await redraw(p,p.n.filter((_,i)=>i!==n));
+    if(act==='redraw')await redraw(p,p.n.filter(x=>p.people[pkey(x)]?.status!=='recusou'));
+    if(act==='add'){const v=document.querySelector(`[data-add="${p.id}"]`).value.trim().replace(/\s+/g,' ');
+      if(!v){toast('Escreva o nome primeiro');b.disabled=false;return}
+      if(p.n.some(x=>norm(x)===norm(v))){toast('Esse nome já está na lista');b.disabled=false;return}
+      await redraw(p,[...p.n,v])}
+    if(act==='del'){await Promise.all(Object.keys(p.people).map(k=>F.deleteDoc(F.doc(FB.db,'parties',p.id,'people',k))));await F.deleteDoc(F.doc(FB.db,'parties',p.id));toast('Festa excluída')}
+  }catch(err){console.warn(err);toast('Não deu certo. Tente de novo.')}
+  loadPanel(admin);
+}
+$('#myParties').addEventListener('click',panelClick);$('#allParties').addEventListener('click',panelClick);
+$('#admForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!await fbReady)return;
+  const user=$('#admUser').value.trim().toLowerCase();
+  try{await FB.U.signInWithEmailAndPassword(FB.auth,user+'@amigo-secreto.app',$('#admPass').value+'-natal');$('#aErr').textContent='';$('#admPass').value='';say('Bem-vindo, chefe dos duendes!');loadPanel(true)}
+  catch(err){$('#aErr').textContent='Login ou senha errados.'}
+});
+$('#admOut').addEventListener('click',async()=>{await FB.U.signOut(FB.auth);await FB.U.signInAnonymously(FB.auth);show('home')});
 
 /* ---------- confete / explosão ---------- */
 const bc=$('#boom'),bx=bc.getContext('2d');let parts=[],running=false;
@@ -795,15 +995,22 @@ function pixLoop(now){
 requestAnimationFrame(pixLoop);
 
 /* ---------- início ---------- */
-function route(){
+async function route(){
   const h=location.hash.slice(1);
+  if(h.startsWith('p-')){
+    const ok=await fbReady,jerr=t=>{show('join');$('#jErr').textContent=t};
+    if(!ok)return jerr('Não consegui conectar. Confira a internet e recarregue a página.');
+    try{const s=await FB.F.getDoc(FB.F.doc(FB.db,'parties',h.slice(2)));if(!s.exists())return jerr('Essa festa não existe mais. Peça um link novo ao organizador.');return openInvite({id:s.id,...s.data()},h)}
+    catch(e){console.warn(e);return jerr('Não consegui abrir a festa. Tente de novo.')}
+  }
   if(h.startsWith('as-')){const p=decode(h);if(p)return openInvite(p,h);show('join');$('#jErr').textContent='Esse link de convite está incompleto. Peça de novo ao organizador.';return}
-  if(['create','join','how'].includes(h)){if(h==='create')resetCreate(false);return show(h)}
+  if(['create','join','how','panel','admin'].includes(h)){if(h==='create')resetCreate(false);return show(h)}
   show('home');
 }
 resetCreate(false);
 addEventListener('hashchange',route);
 route();
+fbReady.then(()=>{if(FB&&$('#v-admin').classList.contains('on'))loadPanel(true)});
 }
 </script>
 </body>
